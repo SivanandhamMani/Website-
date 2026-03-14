@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sivanandham Mani — Data Scientist & AI Developer</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+:root{
+  --gold:#c8962a;--gold-light:#e8b84a;--gold-dim:#7a5a18;--gold-pale:#3a2a08;
+  --black:#05050e;--bg1:#080812;--bg2:#0e0e1e;--bg3:#131328;
+  --border:#1e1e3a;--border-gold:#2e1e06;--text:#d0d0e8;--muted:#585878;--white:#f0f0ff;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--black);color:var(--text);font-family:'Raleway',sans-serif;overflow-x:hidden}
+
+/* Stars */
+#stars{position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 15% 25%,#0a0a22 0%,transparent 55%),
+             radial-gradient(ellipse at 85% 75%,#1a0a05 0%,transparent 55%),var(--black)}
+#stars::before{content:'';position:absolute;inset:0;
+  background-image:
+    radial-gradient(1px 1px at  8% 12%,rgba(200,150,42,.6) 0%,transparent 100%),
+    radial-gradient(1px 1px at 22% 38%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 37%  8%,rgba(200,150,42,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 52% 58%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 68% 22%,rgba(200,150,42,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 83% 72%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 13% 78%,rgba(200,150,42,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 91%  9%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 48% 48%,rgba(200,150,42,.7) 0%,transparent 100%),
+    radial-gradient(1px 1px at 31% 88%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 75% 42%,rgba(200,150,42,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at 60% 82%,rgba(255,255,255,.4) 0%,transparent 100%),
+    radial-gradient(1px 1px at  4% 28%,rgba(255,255,255,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 16% 52%,rgba(200,150,42,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 44% 33%,rgba(200,150,42,.3) 0%,transparent 100%),
+    radial-gradient(1px 1px at 58%  4%,rgba(255,255,255,.5) 0%,transparent 100%),
+    radial-gradient(1px 1px at 70% 63%,rgba(200,150,42,.6) 0%,transparent 100%),
+    radial-gradient(1.5px 1.5px at 94% 88%,rgba(200,150,42,.5) 0%,transparent 100%)}
+
+/* Nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;
+  padding:16px 40px;background:rgba(5,5,14,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--border-gold)}
+.nav-logo{font-family:'Cinzel',serif;font-size:17px;font-weight:700;color:var(--gold);letter-spacing:2px;text-decoration:none}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;transition:color .3s}
+.nav-links a:hover{color:var(--gold)}
+.nav-active{color:var(--gold)!important}
+
+section{position:relative;z-index:1}
+
+/* Hero */
+#hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;
+  text-align:center;padding:120px 24px 80px;position:relative}
+.orbit{position:absolute;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:orbitSpin 40s linear infinite;pointer-events:none}
+.o1{width:520px;height:520px;border:1px solid rgba(200,150,42,.1)}
+.o1::before{content:'★';position:absolute;top:-9px;left:50%;transform:translateX(-50%);color:var(--gold);font-size:14px}
+.o2{width:350px;height:350px;border:1px solid rgba(200,150,42,.07);animation-duration:26s;animation-direction:reverse}
+.o2::before{content:'◆';position:absolute;top:-7px;left:50%;transform:translateX(-50%);color:var(--gold-dim);font-size:10px}
+@keyframes orbitSpin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 18px;
+  border:1px solid var(--gold-pale);border-radius:20px;background:rgba(200,150,42,.06);
+  font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--gold);
+  margin-bottom:24px;opacity:0;animation:fadeUp .8s .2s forwards}
+.hero-name{font-family:'Cinzel',serif;font-size:clamp(34px,7vw,74px);font-weight:900;
+  color:var(--white);line-height:1.05;letter-spacing:2px;margin-bottom:14px;
+  opacity:0;animation:fadeUp .8s .4s forwards}
+.hero-name span{color:var(--gold)}
+.hero-roles{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:32px;
+  opacity:0;animation:fadeUp .8s .6s forwards}
+.role-chip{padding:5px 14px;border:1px solid var(--border);border-radius:2px;
+  font-size:12px;font-weight:600;letter-spacing:1px;color:var(--muted)}
+.role-chip.g{border-color:var(--gold-dim);color:var(--gold);background:rgba(200,150,42,.06)}
+.hero-desc{max-width:580px;font-size:16px;line-height:1.9;color:var(--text);margin-bottom:44px;
+  opacity:0;animation:fadeUp .8s .8s forwards}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;
+  opacity:0;animation:fadeUp .8s 1s forwards}
+@keyframes fadeUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
+.btn{padding:13px 32px;font-family:'Raleway',sans-serif;font-weight:700;font-size:12px;
+  letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:2px;
+  transition:all .3s;display:inline-block;cursor:pointer;border:none}
+.btn-g{background:linear-gradient(135deg,var(--gold),var(--gold-dim));color:#000}
+.btn-g:hover{background:linear-gradient(135deg,var(--gold-light),var(--gold));
+  transform:translateY(-2px);box-shadow:0 8px 28px rgba(200,150,42,.4)}
+.btn-o{background:transparent;color:var(--gold);border:1px solid var(--gold-dim)}
+.btn-o:hover{border-color:var(--gold);background:rgba(200,150,42,.07);transform:translateY(-2px)}
+
+.divider{width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-dim),transparent)}
+
+.si{max-width:1100px;margin:0 auto;padding:90px 24px}
+.slabel{font-size:11px;font-weight:600;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.stitle{font-family:'Cinzel',serif;font-size:clamp(24px,4vw,40px);font-weight:700;
+  color:var(--white);margin-bottom:44px;line-height:1.2}
+.stitle span{color:var(--gold)}
+
+/* About */
+#about{background:var(--bg1)}
+.about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:start}
+.about-text p{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:18px}
+.hl{color:var(--gold);font-weight:600}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.sc{background:var(--bg2);border:1px solid var(--border);border-top:2px solid var(--gold-dim);
+  padding:22px 20px;border-radius:2px;transition:border-color .3s,transform .3s}
+.sc:hover{border-top-color:var(--gold);transform:translateY(-4px)}
+.sn{font-family:'Cinzel',serif;font-size:30px;font-weight:900;color:var(--gold);line-height:1;margin-bottom:6px}
+.sl{font-size:11px;font-weight:600;letter-spacing:1px;color:var(--muted);text-transform:uppercase}
+
+/* Skills */
+#skills{background:var(--bg2)}
+.skills-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.col-title{font-family:'Cinzel',serif;font-size:14px;font-weight:600;color:var(--gold);
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--border-gold)}
+.skrow{margin-bottom:18px}
+.skrow-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.skname{font-size:13px;font-weight:600;color:var(--text)}
+.skpct{font-size:11px;color:var(--gold);font-weight:700}
+.skbar{height:4px;background:var(--border);border-radius:2px;overflow:hidden}
+.skfill{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--gold-dim),var(--gold));
+  transition:width 1.2s ease;width:0}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{padding:6px 14px;background:rgba(200,150,42,.06);border:1px solid var(--border-gold);
+  border-radius:2px;font-size:12px;font-weight:600;color:var(--muted);transition:all .3s}
+.chip:hover{border-color:var(--gold);color:var(--gold);background:rgba(200,150,42,.12)}
+
+/* Experience */
+#experience{background:var(--bg1)}
+.tl{position:relative;padding-left:28px}
+.tl::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:1px;
+  background:linear-gradient(180deg,var(--gold-dim),transparent)}
+.tli{position:relative;margin-bottom:40px}
+.tli:last-child{margin-bottom:0}
+.tldot{position:absolute;left:-34px;top:6px;width:12px;height:12px;border-radius:50%;
+  background:var(--gold-dim);border:2px solid var(--gold)}
+.tlh{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:8px;margin-bottom:4px}
+.tlrole{font-family:'Cinzel',serif;font-size:16px;font-weight:600;color:var(--white)}
+.tldate{font-size:12px;color:var(--gold);font-weight:600;letter-spacing:1px;
+  padding:3px 10px;border:1px solid var(--gold-pale);border-radius:2px;background:rgba(200,150,42,.06)}
+.tlco{font-size:13px;color:var(--gold);font-weight:600;margin-bottom:12px}
+.tlpts{list-style:none}
+.tlpts li{font-size:14px;color:var(--muted);line-height:1.7;padding:5px 0 5px 18px;
+  position:relative;border-bottom:1px solid var(--border)}
+.tlpts li:last-child{border-bottom:none}
+.tlpts li::before{content:'◈';position:absolute;left:0;color:var(--gold);font-size:9px;top:8px}
+
+/* Projects */
+#projects{background:var(--bg2)}
+.proj-card{background:var(--bg3);border:1px solid var(--border);border-radius:2px;
+  padding:32px 28px;position:relative;overflow:hidden;transition:transform .3s,border-color .3s;max-width:680px}
+.proj-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:0;transition:opacity .3s}
+.proj-card:hover{transform:translateY(-6px);border-color:var(--gold-dim)}
+.proj-card:hover::before{opacity:1}
+.ptag{display:inline-block;padding:3px 10px;background:rgba(200,150,42,.1);
+  border:1px solid var(--gold-pale);border-radius:2px;font-size:10px;font-weight:700;
+  letter-spacing:2px;color:var(--gold);text-transform:uppercase;margin-bottom:14px}
+.pname{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:10px}
+.pdesc{font-size:14px;line-height:1.75;color:var(--muted);margin-bottom:16px}
+.ppts{list-style:none;margin-bottom:20px}
+.ppts li{font-size:13px;color:var(--muted);padding:5px 0 5px 18px;position:relative;border-bottom:1px solid var(--border)}
+.ppts li:last-child{border-bottom:none}
+.ppts li::before{content:'→';position:absolute;left:0;color:var(--gold);font-size:11px}
+.pchips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.pchip{padding:3px 9px;background:rgba(200,150,42,.06);border:1px solid var(--border-gold);
+  border-radius:2px;font-size:11px;font-weight:600;color:var(--gold-dim)}
+
+/* Certifications */
+#certifications{background:var(--bg1)}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.cert{background:var(--bg2);border:1px solid var(--border);border-radius:2px;
+  padding:24px 22px;display:flex;align-items:flex-start;gap:16px;transition:all .3s}
+.cert:hover{border-color:var(--gold-dim);transform:translateY(-3px)}
+.cico{font-size:28px;flex-shrink:0}
+.cname{font-family:'Cinzel',serif;font-size:14px;font-weight:600;color:var(--gold);margin-bottom:4px}
+.cdet{font-size:12px;color:var(--muted);line-height:1.5}
+
+/* Education */
+#education{background:var(--bg2)}
+.edu{background:var(--bg3);border:1px solid var(--border);border-radius:2px;
+  padding:32px 36px;display:flex;align-items:center;gap:32px;max-width:580px}
+.eico{font-size:44px;flex-shrink:0}
+.edeg{font-family:'Cinzel',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:6px}
+.edet{font-size:14px;color:var(--muted);line-height:1.6}
+
+/* Contact */
+#contact{background:var(--bg1)}
+.contact-wrap{max-width:680px}
+.contact-intro{font-size:15px;line-height:1.9;color:var(--text);margin-bottom:32px}
+.socials{display:flex;flex-direction:column;gap:12px}
+.soc{display:flex;align-items:center;gap:14px;padding:16px 20px;
+  background:var(--bg2);border:1px solid var(--border);border-radius:2px;
+  text-decoration:none;color:var(--text);transition:all .3s}
+.soc:hover{border-color:var(--gold-dim);background:rgba(200,150,42,.04);transform:translateX(6px)}
+.sico{width:40px;height:40px;background:rgba(200,150,42,.08);border:1px solid var(--border-gold);
+  border-radius:2px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.sname{font-weight:700;font-size:13px;color:var(--gold);letter-spacing:.5px;margin-bottom:2px}
+.shandle{font-size:12px;color:var(--muted)}
+.sarrow{margin-left:auto;color:var(--muted);transition:all .3s}
+.soc:hover .sarrow{transform:translateX(4px);color:var(--gold)}
+
+/* Footer */
+footer{position:relative;z-index:1;background:var(--black);border-top:1px solid var(--border-gold);
+  padding:28px 40px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.flogo{font-family:'Cinzel',serif;font-size:14px;color:var(--gold);font-weight:700;letter-spacing:2px}
+.fcopy{font-size:12px;color:var(--muted)}
+.flinks{display:flex;gap:20px}
+.flinks a{font-size:12px;color:var(--muted);text-decoration:none;transition:color .3s}
+.flinks a:hover{color:var(--gold)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.rv.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+@media(max-width:768px){
+  nav{padding:14px 18px}.nav-links{display:none}
+  .about-grid,.skills-grid{grid-template-columns:1fr}
+  .si{padding:64px 18px}
+  footer{flex-direction:column;text-align:center}
+  .o1,.o2{display:none}
+  .edu{flex-direction:column;gap:16px;padding:24px}
+}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+
+<nav>
+  <a class="nav-logo" href="#hero">SM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#certifications">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orbit o1"></div>
+  <div class="orbit o2"></div>
+  <div class="hero-badge">🤖 Open to Opportunities</div>
+  <h1 class="hero-name">Sivanandham<br/><span>Mani</span></h1>
+  <div class="hero-roles">
+    <span class="role-chip g">Data Scientist</span>
+    <span class="role-chip g">AI / ML Developer</span>
+    <span class="role-chip">Python Developer</span>
+  </div>
+  <p class="hero-desc">Results-driven Data Scientist skilled in supervised learning and financial forecasting. Hands-on with data preprocessing, model training, feature engineering, and end-to-end model development.</p>
+  <div class="hero-btns">
+    <a href="#experience" class="btn btn-g">My Experience</a>
+    <a href="https://github.com/SivanandhamMani" target="_blank" class="btn btn-o">GitHub</a>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <div class="about-grid">
+      <div class="about-text rv">
+        <div class="slabel">About Me</div>
+        <h2 class="stitle">Data &amp; <span>Intelligence</span>,<br/>Built with <span>Precision</span></h2>
+        <p>I am <span class="hl">Sivanandham Mani</span> — a Python Developer and Data Scientist passionate about building AI-driven solutions. I bring together machine learning, statistical analysis, and domain expertise to solve real-world problems.</p>
+        <p>My background spans <span class="hl">AI research, business development, and enterprise operations</span> at companies like Cognizant and Raakn Tech — giving me both technical depth and business context.</p>
+        <p>I specialize in <span class="hl">supervised learning, financial forecasting, and NLP</span> — building end-to-end pipelines from raw data to deployed models with validated, measurable accuracy.</p>
+      </div>
+      <div class="rv d2">
+        <div class="stats">
+          <div class="sc"><div class="sn">80%+</div><div class="sl">Model Accuracy</div></div>
+          <div class="sc"><div class="sn">5 Yrs</div><div class="sl">OHLCV Data</div></div>
+          <div class="sc"><div class="sn">4+</div><div class="sl">Years Experience</div></div>
+          <div class="sc"><div class="sn">2</div><div class="sl">AI Programmes</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Technical Stack</div>
+      <h2 class="stitle">Skills &amp; <span>Expertise</span></h2>
+    </div>
+    <div class="skills-grid">
+      <div class="rv d1">
+        <div class="col-title">Core Proficiencies</div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Python</span><span class="skpct">90%</span></div><div class="skbar"><div class="skfill" data-w="90"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Data Science</span><span class="skpct">85%</span></div><div class="skbar"><div class="skfill" data-w="85"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Machine Learning</span><span class="skpct">82%</span></div><div class="skbar"><div class="skfill" data-w="82"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Statistics &amp; Analysis</span><span class="skpct">80%</span></div><div class="skbar"><div class="skfill" data-w="80"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Excel &amp; Data Analysis</span><span class="skpct">88%</span></div><div class="skbar"><div class="skfill" data-w="88"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">NLP</span><span class="skpct">72%</span></div><div class="skbar"><div class="skfill" data-w="72"></div></div></div>
+        <div class="skrow"><div class="skrow-top"><span class="skname">Computer Vision</span><span class="skpct">68%</span></div><div class="skbar"><div class="skfill" data-w="68"></div></div></div>
+      </div>
+      <div class="rv d2">
+        <div class="col-title">Technologies</div>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Scikit-learn</span>
+          <span class="chip">Pandas</span>
+          <span class="chip">NumPy</span>
+          <span class="chip">Matplotlib</span>
+          <span class="chip">TensorFlow</span>
+          <span class="chip">Decision Tree</span>
+          <span class="chip">Random Forest</span>
+          <span class="chip">Feature Engineering</span>
+          <span class="chip">OHLCV Analysis</span>
+          <span class="chip">Financial Forecasting</span>
+          <span class="chip">NLP</span>
+          <span class="chip">Computer Vision</span>
+          <span class="chip">Statistics</span>
+          <span class="chip">Excel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Work History</div>
+      <h2 class="stitle">Professional <span>Experience</span></h2>
+    </div>
+    <div class="tl">
+
+      <div class="tli rv d1">
+        <div class="tldot"></div>
+        <div class="tlh">
+          <div class="tlrole">AI Trainee — Python, Data Analyst, AI, ML</div>
+          <div class="tldate">2025</div>
+        </div>
+        <div class="tlco">Cultus Education &amp; Technology Service Pvt Ltd · IT ITes · 100 Hours</div>
+        <ul class="tlpts">
+          <li>Completed 100-hour intensive programme covering Python, Data Analysis, Machine Learning and AI fundamentals.</li>
+          <li>Gained hands-on experience with supervised learning algorithms, model tuning, and end-to-end pipeline development.</li>
+        </ul>
+      </div>
+
+      <div class="tli rv d1">
+        <div class="tldot"></div>
+        <div class="tlh">
+          <div class="tlrole">Artificial Intelligence Intern</div>
+          <div class="tldate">2024 · 6 Months</div>
+        </div>
+        <div class="tlco">Novi Tech R &amp; D Ltd</div>
+        <ul class="tlpts">
+          <li>Worked on AI research and development projects applying machine learning techniques to real-world datasets.</li>
+          <li>Contributed to model development, data preprocessing, and feature engineering pipelines.</li>
+        </ul>
+      </div>
+
+      <div class="tli rv d2">
+        <div class="tldot"></div>
+        <div class="tlh">
+          <div class="tlrole">Business Development Executive</div>
+          <div class="tldate">2023 – 2025</div>
+        </div>
+        <div class="tlco">Raakn Tech LLP</div>
+        <ul class="tlpts">
+          <li>Set up and processed US Disability Claims in DCS systems based on information received from SIR.</li>
+          <li>Handled end-to-end claim initiation and setup, including creation of Claim Event ID and Insurance ID.</li>
+          <li>Reviewed and analyzed medical forms and claim documentation to ensure accurate claim classification.</li>
+          <li>Worked as Retailer Onboarding Executive — acquired merchants, onboarded them onto the app, and enabled digital product sales.</li>
+        </ul>
+      </div>
+
+      <div class="tli rv d3">
+        <div class="tldot"></div>
+        <div class="tlh">
+          <div class="tlrole">Process Executive — US Disability Claims</div>
+          <div class="tldate">2018 – 2022</div>
+        </div>
+        <div class="tlco">Cognizant Technology Solutions</div>
+        <ul class="tlpts">
+          <li>Processed US Disability Claims end-to-end with high accuracy in a high-volume environment.</li>
+          <li>Reviewed and analyzed medical and legal documentation for accurate claim classification.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Portfolio</div>
+      <h2 class="stitle">Featured <span>Project</span></h2>
+    </div>
+    <div class="proj-card rv d1">
+      <div class="ptag">ML · Finance · Python</div>
+      <div class="pname">Stock BUY / SELL Signal Predictor</div>
+      <p class="pdesc">A Decision Tree Classifier trained on 5 years of Britannia stock OHLCV data to predict BUY/SELL trading signals — achieving 80%+ accuracy validated against real market movements.</p>
+      <ul class="ppts">
+        <li>Engineered CWRV-based features using 4-day candle windows (body size, wick ratios, volume patterns)</li>
+        <li>Calculated buyer/seller dominance indicators as model features</li>
+        <li>Achieved 80%+ accuracy, validated against real market movements</li>
+        <li>End-to-end pipeline: data collection → feature engineering → training → validation</li>
+      </ul>
+      <div class="pchips">
+        <span class="pchip">Python</span>
+        <span class="pchip">Scikit-learn</span>
+        <span class="pchip">Decision Tree</span>
+        <span class="pchip">OHLCV</span>
+        <span class="pchip">CWRV</span>
+        <span class="pchip">Feature Engineering</span>
+      </div>
+      <a href="https://github.com/SivanandhamMani" target="_blank" class="btn btn-o" style="font-size:11px;padding:10px 24px;">View on GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CERTIFICATIONS -->
+<section id="certifications">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Credentials</div>
+      <h2 class="stitle">Certifications &amp; <span>Training</span></h2>
+    </div>
+    <div class="certs">
+      <div class="cert rv d1">
+        <div class="cico">🤖</div>
+        <div>
+          <div class="cname">Artificial Intelligence</div>
+          <div class="cdet">Cultus Education &amp; Technology Service Pvt Ltd · 2025 · IT ITes · 100 Hours</div>
+        </div>
+      </div>
+      <div class="cert rv d2">
+        <div class="cico">🧠</div>
+        <div>
+          <div class="cname">Artificial Intelligence</div>
+          <div class="cdet">Novi Tech R &amp; D Ltd · 2024 · 6 Month Research Programme</div>
+        </div>
+      </div>
+      <div class="cert rv d3">
+        <div class="cico">📊</div>
+        <div>
+          <div class="cname">Advanced Excel</div>
+          <div class="cdet">Data Analysis, Pivot Tables, Financial Modelling &amp; Automation</div>
+        </div>
+      </div>
+      <div class="cert rv d4">
+        <div class="cico">🕯️</div>
+        <div>
+          <div class="cname">Candle Wick Reading Volume (CWRV)</div>
+          <div class="cdet">Applied in stock market prediction project — 80%+ model accuracy achieved</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Education</div>
+      <h2 class="stitle">Academic <span>Background</span></h2>
+    </div>
+    <div class="edu rv d1">
+      <div class="eico">🎓</div>
+      <div>
+        <div class="edeg">B.Com (General)</div>
+        <div class="edet">Bachelor of Commerce · General Stream<br/>Foundation in accounting, business, and commerce principles</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="rv">
+      <div class="slabel">Get In Touch</div>
+      <h2 class="stitle">Let's <span>Connect</span></h2>
+    </div>
+    <div class="contact-wrap rv d1">
+      <p class="contact-intro">I am actively looking for Data Science, AI/ML, and Python Developer opportunities. If you have a project, collaboration, or job opening — I would love to hear from you.</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/sivanandhaman88" target="_blank" class="soc">
+          <div class="sico">💼</div>
+          <div><div class="sname">LinkedIn</div><div class="shandle">sivanandhaman88</div></div>
+          <div class="sarrow">→</div>
+        </a>
+        <a href="https://github.com/SivanandhamMani" target="_blank" class="soc">
+          <div class="sico">🐙</div>
+          <div><div class="sname">GitHub</div><div class="shandle">SivanandhamMani</div></div>
+          <div class="sarrow">→</div>
+        </a>
+        <a href="https://www.instagram.com/svnm_ml/" target="_blank" class="soc">
+          <div class="sico">📸</div>
+          <div><div class="sname">Instagram</div><div class="shandle">@svnm_ml</div></div>
+          <div class="sarrow">→</div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="flogo">SIVANANDHAM MANI</div>
+  <div class="fcopy">© 2025 · Data Scientist &amp; AI Developer</div>
+  <div class="flinks">
+    <a href="#hero">Top</a>
+    <a href="https://github.com/SivanandhamMani" target="_blank">GitHub</a>
+    <a href="https://www.linkedin.com/in/sivanandhaman88" target="_blank">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const rv = new IntersectionObserver(e => e.forEach(x => { if(x.isIntersecting) x.target.classList.add('vis'); }), {threshold:.1});
+  document.querySelectorAll('.rv').forEach(el => rv.observe(el));
+
+  // Skill bars
+  const sb = new IntersectionObserver(e => e.forEach(x => {
+    if(x.isIntersecting) x.target.querySelectorAll('.skfill').forEach(b => b.style.width = b.dataset.w + '%');
+  }), {threshold:.3});
+  document.querySelectorAll('.skills-grid').forEach(el => sb.observe(el));
+
+  // Nav active highlight
+  const secs = document.querySelectorAll('section[id]');
+  const nls  = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    secs.forEach(s => { if(window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    nls.forEach(a => { a.style.color = a.getAttribute('href') === '#' + cur ? 'var(--gold)' : ''; });
+  });
+</script>
+</body>
+</html>
